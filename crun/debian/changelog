@@ -1,3 +1,20 @@
+crun (1.31-1ppa1~noble1) noble; urgency=high
+
+  * New upstream release 1.31
+  * Security: CVE-2026-115520 (CRIU external mount keys could make restore
+    bind mount a host path not named in config.json), CVE-2026-115521
+    (deferred read-only remounts could be redirected through
+    /proc/self/fd, leaving the rootfs writable)
+  * Hardening against malicious images and containers: no symlink
+    following from the host root for mount targets, safer exec namespace
+    joins, no caching of truncated seccomp filters
+  * Configure with --disable-libcrun so libcrun is only linked into the
+    crun binary: the package no longer ships the unused static
+    /usr/lib/libcrun.a and /usr/lib/libcrun.la, and does not pick up the
+    public libcrun.h header that 1.31 starts installing
+
+ -- Podman PPA Maintainer <maintainer@ppa>  Thu, 26 Nov 2026 08:47:50 -0500
+
 crun (1.30.1-1ppa1~noble1) noble; urgency=high
 
   * New upstream release 1.30.1 (1.30 + corrected CVE-2026-84042 fix)

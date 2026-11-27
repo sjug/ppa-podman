@@ -1,3 +1,11 @@
+go-toolchain-1.26 (1.26.11~noble1) noble; urgency=medium
+
+  * Update to Go 1.26.11, picking up the 1.26.9, 1.26.10 and 1.26.11
+    security releases (cgo, the go command, the compiler and linker,
+    crypto/tls, crypto/x509, html/template, net/http, net/textproto, os)
+
+ -- Podman PPA Maintainer <maintainer@ppa>  Thu, 26 Nov 2026 08:47:50 -0500
+
 go-toolchain-1.26 (1.26.8~noble1) noble; urgency=medium
 
   * New source package: repackage official Go 1.26.8 standalone binary for

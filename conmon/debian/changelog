@@ -1,4 +1,4 @@
-conmon (2.2.1-1ppa1~noble1) noble; urgency=medium
+conmon (2.2.1-1ppa2~noble1) noble; urgency=medium
 
   * New upstream release 2.2.1
   * Package for PPA: Podman 5.8.1 stack on Ubuntu 24.04 Noble arm64

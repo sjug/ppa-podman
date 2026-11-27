@@ -2,7 +2,7 @@
 
 export DH_VERBOSE = 1
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-export VERSION = 2026_09_25.df90211
+export VERSION = 2026_10_02.cba3570
 
 %:
 	dh $@

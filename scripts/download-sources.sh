@@ -4,9 +4,9 @@ set -euo pipefail
 # Download and prepare upstream source tarballs for PPA packaging.
 # Each upstream tarball is placed in its package directory as <pkg>_<ver>.orig.tar.gz.
 #
-# IMPORTANT for Podman 6.1.2:
+# IMPORTANT for Podman 6.2.1:
 # - Podman requires Go 1.26.0+ to vendor/build. This PPA pins the latest
-#   Go 1.26.x patch release (currently 1.26.8), so install that x86_64
+#   Go 1.26.x patch release (currently 1.26.11), so install that x86_64
 #   official toolchain in the build VM before running this script.
 # - Rust packages (netavark, aardvark-dns) require Rust 1.88 to vendor/build.
 #   Install the x86_64 official Rust 1.88 toolchain in the build VM before
@@ -20,11 +20,11 @@ ONLY_PKGS=()
 ONLY_FLAG=0
 
 KNOWN_PKGS=(go-toolchain rust-toolchain conmon crun passt netavark aardvark-dns podman podman-docker containers-common)
-GO_TOOLCHAIN_SHA256="211ffced9dcb9633a55eac6364816ec0ddd951389a740e88fa8b3337971bdda0"
+GO_TOOLCHAIN_SHA256="6c2f29b458b5add0835f18b776f69c8881a6d88428f1484a6da55755e620757e"
 RUST_TOOLCHAIN_SHA256="d5decc46123eb888f809f2ee3b118d13586a37ffad38afaefe56aa7139481d34"
-CONTAINER_COMMON_VERSION="0.69.2"
-CONTAINER_STORAGE_VERSION="1.64.1"
-CONTAINER_IMAGE_VERSION="5.41.2"
+CONTAINER_COMMON_VERSION="0.70.0"
+CONTAINER_STORAGE_VERSION="1.65.1"
+CONTAINER_IMAGE_VERSION="5.42.1"
 CONTAINER_SHORTNAMES_VERSION="2025.03.19"
 
 RED='\033[0;31m'
@@ -101,13 +101,13 @@ if should_download "podman" || should_download "podman-docker"; then
         info "Added /usr/lib/go-1.26/bin to PATH"
     fi
     if ! command -v go >/dev/null 2>&1; then
-        error "Go not found. Install Go 1.26.8 in the build VM."
+        error "Go not found. Install Go 1.26.11 in the build VM."
         exit 1
     fi
     GO_VER=$(go version 2>/dev/null | grep -oP 'go\K\d+\.\d+\.\d+' || echo "none")
-    if [[ "$GO_VER" == "none" ]] || [[ "$GO_VER" != 1.26.* ]] || ! version_ge "$GO_VER" "1.26.8"; then
-        error "go version is $GO_VER, expected latest Go 1.26.x (currently 1.26.8) for Podman 6.1.2"
-        error "Install the x86_64 official Go 1.26.8 toolchain in the build VM."
+    if [[ "$GO_VER" == "none" ]] || [[ "$GO_VER" != 1.26.* ]] || ! version_ge "$GO_VER" "1.26.11"; then
+        error "go version is $GO_VER, expected latest Go 1.26.x (currently 1.26.11) for Podman 6.2.1"
+        error "Install the x86_64 official Go 1.26.11 toolchain in the build VM."
         exit 1
     fi
 fi
@@ -122,17 +122,17 @@ if should_download "netavark" || should_download "aardvark-dns"; then
     fi
 fi
 
-# ---------- go-toolchain 1.26.8 (aarch64 standalone binary) ----------
+# ---------- go-toolchain 1.26.11 (aarch64 standalone binary) ----------
 pkg_go_toolchain() {
-    info "Downloading Go 1.26.8 standalone for arm64..."
+    info "Downloading Go 1.26.11 standalone for arm64..."
     cd "$TMPDIR"
-    curl -sSL -o go1.26.8.linux-arm64.tar.gz \
-        "https://go.dev/dl/go1.26.8.linux-arm64.tar.gz"
+    curl -sSL -o go1.26.11.linux-arm64.tar.gz \
+        "https://go.dev/dl/go1.26.11.linux-arm64.tar.gz"
     printf '%s  %s\n' \
         "$GO_TOOLCHAIN_SHA256" \
-        "go1.26.8.linux-arm64.tar.gz" | sha256sum -c -
+        "go1.26.11.linux-arm64.tar.gz" | sha256sum -c -
     rm -f "$BASEDIR/go-toolchain"/go1.*.linux-arm64.tar.gz
-    cp go1.26.8.linux-arm64.tar.gz "$BASEDIR/go-toolchain/"
+    cp go1.26.11.linux-arm64.tar.gz "$BASEDIR/go-toolchain/"
     info "go-toolchain done."
 }
 
@@ -146,25 +146,25 @@ pkg_conmon() {
     info "conmon done."
 }
 
-# ---------- crun 1.30.1 ----------
+# ---------- crun 1.31 ----------
 pkg_crun() {
-    info "Downloading crun 1.30.1..."
+    info "Downloading crun 1.31..."
     cd "$TMPDIR"
-    curl -sSL -o crun-1.30.1.tar.gz \
-        "https://github.com/containers/crun/releases/download/1.30.1/crun-1.30.1.tar.gz"
-    cp crun-1.30.1.tar.gz "$BASEDIR/crun/crun_1.30.1.orig.tar.gz"
+    curl -sSL -o crun-1.31.tar.gz \
+        "https://github.com/containers/crun/releases/download/1.31/crun-1.31.tar.gz"
+    cp crun-1.31.tar.gz "$BASEDIR/crun/crun_1.31.orig.tar.gz"
     info "crun done."
 }
 
 # ---------- passt ----------
 pkg_passt() {
-    info "Downloading passt 2026_09_25.df90211..."
+    info "Downloading passt 2026_10_02.cba3570..."
     cd "$TMPDIR"
-    git clone --depth 1 --branch 2026_09_25.df90211 \
-        https://passt.top/passt passt-0.0~git20260925.df90211
-    rm -rf passt-0.0~git20260925.df90211/.git
-    tar czf passt_0.0~git20260925.df90211.orig.tar.gz passt-0.0~git20260925.df90211/
-    cp passt_0.0~git20260925.df90211.orig.tar.gz "$BASEDIR/passt/"
+    git clone --depth 1 --branch 2026_10_02.cba3570 \
+        https://passt.top/passt passt-0.0~git20261002.cba3570
+    rm -rf passt-0.0~git20261002.cba3570/.git
+    tar czf passt_0.0~git20261002.cba3570.orig.tar.gz passt-0.0~git20261002.cba3570/
+    cp passt_0.0~git20261002.cba3570.orig.tar.gz "$BASEDIR/passt/"
     info "passt done."
 }
 
@@ -218,19 +218,19 @@ TOML
     info "aardvark-dns done."
 }
 
-# ---------- podman 6.1.2 (with vendored Go deps) ----------
+# ---------- podman 6.2.1 (with vendored Go deps) ----------
 pkg_podman() {
-    info "Downloading podman 6.1.2 and vendoring Go deps..."
+    info "Downloading podman 6.2.1 and vendoring Go deps..."
     cd "$TMPDIR"
-    git clone --depth 1 --branch v6.1.2 \
-        https://github.com/podman-container-tools/podman.git podman-6.1.2
-    cd podman-6.1.2
+    git clone --depth 1 --branch v6.2.1 \
+        https://github.com/podman-container-tools/podman.git podman-6.2.1
+    cd podman-6.2.1
     go mod vendor
     rm -rf .git
     cd "$TMPDIR"
-    tar czf podman_6.1.2.orig.tar.gz podman-6.1.2/
-    cp podman_6.1.2.orig.tar.gz "$BASEDIR/podman/"
-    cp podman_6.1.2.orig.tar.gz "$BASEDIR/podman-docker/podman-docker_6.1.2.orig.tar.gz"
+    tar czf podman_6.2.1.orig.tar.gz podman-6.2.1/
+    cp podman_6.2.1.orig.tar.gz "$BASEDIR/podman/"
+    cp podman_6.2.1.orig.tar.gz "$BASEDIR/podman-docker/podman-docker_6.2.1.orig.tar.gz"
     info "podman done."
 }
 
@@ -256,11 +256,11 @@ pkg_containers_common() {
     download_checked \
         "$base/common/v${CONTAINER_COMMON_VERSION}/common/pkg/config/containers.conf" \
         containers.conf \
-        "0dc1c6cc0c41d1cb1ac63154c328cbcbe6ff4666f21f4795d7d12c506db41650"
+        "4ed5e169e9bb20089bceede07dca6e0dc91176f7df01699b31f68c3f78e305d3"
     download_checked \
         "$base/common/v${CONTAINER_COMMON_VERSION}/common/pkg/seccomp/seccomp.json" \
         seccomp.json \
-        "9b755202516aee4b45d9d411ab800c20fe4f7af97166a93b7f07d5b16c1a4ecd"
+        "039d45b328c334bd5fc58f8cc5c5c6d291676982fd260307a103358d1bfc807a"
     download_checked \
         "$base/storage/v${CONTAINER_STORAGE_VERSION}/storage/storage.conf" \
         storage.conf \

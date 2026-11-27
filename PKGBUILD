@@ -5,7 +5,7 @@
 
 pkgbase=podman
 pkgname=(podman podman-docker)
-pkgver=6.1.2
+pkgver=6.2.1
 pkgrel=1
 pkgdesc='A tool for managing OCI containers and pods.'
 arch=(x86_64)
@@ -37,9 +37,10 @@ validpgpkeys=(
   B7DBDCA456F7335E91F1C25CD3624C551D0515C4  # Matthew Heon <mheon@redhat.com>
   7CE1E6F8C90CB53E7E4D8F2D502E08DB0BBF8EEE  # Ashley Cui <acui@redhat.com>
   9E33DD8704CC03E2DEB84D9A1C1EDD7CC7C3A0DD  # Lokesh Mandvekar <lsm5@redhat.com>
+  DE8B74AD67CA2C1D2F56C4EEEB145DD938A3CAF2  # Paul Holzinger <pholzing@redhat.com>
 )
-sha512sums=('440820c87a7563c2b3cda8641221fcabb20d8a0c6da5a11c8504e8c53870290a1b490b226fa71f17dbbafadfa4cf7a35d19691aa6f2557d60d688178c2e98a94')
-b2sums=('8db0660ac9563bf6c2f05fdfbbd4d94693ddb1d6c25495baf33bf4b842d9343d6ea5603fe90cd6d82287e6f073b6cd4a4d5781c400ff1ccd1e3e6664228b87ab')
+sha512sums=('4c7c9c04cf01a17e284c96b51d3f0fc9d91ac7141acb2ac2061c764d2bdf44b4972e662e97b1453dffa573ed913a77ba596389252f130d773f791ad0d3bbd3cb')
+b2sums=('ec888fd91233f3519cbf347b4b04a521e2e08ef7a6c9d8925b76b8eed4b1a8ffb8340de9d2f4eafb615a241b2e540852c9d5331f1a299d72a8e83b2cc539634b')
 
 build() {
   export CGO_CPPFLAGS="${CPPFLAGS}"

@@ -7,7 +7,10 @@ export DH_VERBOSE = 1
 
 override_dh_auto_configure:
 	./autogen.sh
-	./configure --prefix=/usr --enable-shared=no
+	# Runtime-only package: --disable-libcrun builds libcrun as an internal
+	# convenience library linked into crun, so libcrun.a, libcrun.la and the
+	# public libcrun.h header are not installed.
+	./configure --prefix=/usr --enable-shared=no --disable-libcrun
 
 override_dh_auto_build:
 	$(MAKE)

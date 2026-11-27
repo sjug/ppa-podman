@@ -3,7 +3,7 @@ Section: admin
 Priority: optional
 Maintainer: Podman PPA Maintainer <maintainer@ppa>
 Build-Depends: debhelper-compat (= 13),
-               go-toolchain-1.26,
+               go-toolchain-1.26 (>= 1.26.11~noble1),
                go-md2man,
                libgpgme-dev,
                libseccomp-dev,

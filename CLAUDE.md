@@ -143,7 +143,7 @@ ssh-keygen -R '[localhost]:2222'
 
 The VM's distro toolchains are too old for Podman 6. Install official x86_64
 standalone toolchains on the VM before running `download-sources.sh`. Use the
-latest Go 1.26.x patch release (currently 1.26.8) and Rust 1.88.x to match the
+latest Go 1.26.x patch release (currently 1.26.11) and Rust 1.88.x to match the
 Launchpad arm64 toolchain packages.
 
 ```bash
@@ -151,7 +151,7 @@ ssh -p 2222 YOUR_VM_USER@localhost
 
 # Go 1.26.x
 sudo rm -rf /usr/local/go
-curl -sSL "https://go.dev/dl/go1.26.8.linux-amd64.tar.gz" | sudo tar -C /usr/local -xz
+curl -sSL "https://go.dev/dl/go1.26.11.linux-amd64.tar.gz" | sudo tar -C /usr/local -xz
 
 # Rust 1.88
 curl -sSL "https://static.rust-lang.org/dist/rust-1.88.0-x86_64-unknown-linux-gnu.tar.xz" | tar xJ
@@ -195,7 +195,7 @@ dput ppa:YOUR_LAUNCHPAD_USER/podman crun/crun_<version>_source.changes
 
 ## Critical gotchas learned from building this PPA
 
-- **Vendoring must use the target toolchain versions.** Noble has older Go/Rust toolchains; Podman 6.1.2 needs Go 1.26.x and Netavark/Aardvark 2.1.0 need Rust 1.88.x. Install official x86_64 Go/Rust toolchains on the build VM before running `go mod vendor` or `cargo vendor`.
+- **Vendoring must use the target toolchain versions.** Noble has older Go/Rust toolchains; Podman 6.2.1 needs Go 1.26.x and Netavark/Aardvark 2.1.0 need Rust 1.88.x. Install official x86_64 Go/Rust toolchains on the build VM before running `go mod vendor` or `cargo vendor`.
 
 - **Launchpad rejects re-uploads of orig tarballs with the same filename but different contents.** If you re-vendor and need a new orig tarball, change the upstream version string (e.g., append `+ds` suffix: `netavark_2.0.0+ds.orig.tar.gz`).
 
@@ -213,7 +213,7 @@ dput ppa:YOUR_LAUNCHPAD_USER/podman crun/crun_<version>_source.changes
 
 - **`scripts/upload-ppa.sh` uploads every `*_source.changes` file it finds.** Use `dput` with an explicit `.changes` file for routine single-package uploads, or run the helper only in a clean workspace.
 
-- **Upload new build-dependency stacks in stages.** For Podman 6, upload `go-toolchain`/`rust-toolchain` first and wait for them to publish, then upload `netavark`/`aardvark-dns`, then `podman`/`podman-docker`. Launchpad builders only see published PPA binaries, not source uploads that are still building.
+- **Upload new build-dependency stacks in stages.** For Podman 6, upload `go-toolchain`/`rust-toolchain` and `containers-common` first and wait for them to publish (podman Build-Depends on minimum versions of `go-toolchain-1.26` and `containers-common`), then upload `netavark`/`aardvark-dns`, then `podman`/`podman-docker`. Launchpad builders only see published PPA binaries, not source uploads that are still building.
 
 ## Maintainer identity
 

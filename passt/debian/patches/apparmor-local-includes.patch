@@ -5,7 +5,7 @@ Description: Include site-local AppArmor overrides in passt and pasta profiles
  profiles do, so local denials can be allowed without editing the packaged
  conffiles.
 Forwarded: not-needed
-Last-Update: 2026-09-28
+Last-Update: 2026-11-26
 ---
 --- a/contrib/apparmor/usr.bin.passt
 +++ b/contrib/apparmor/usr.bin.passt
@@ -19,7 +19,7 @@ Last-Update: 2026-09-28
  }
 --- a/contrib/apparmor/usr.bin.pasta
 +++ b/contrib/apparmor/usr.bin.pasta
-@@ -27,4 +27,7 @@
+@@ -30,4 +30,7 @@
  
    owner @{HOME}/**			w,	# pcap(), pidfile_open(),
  						# pidfile_write()

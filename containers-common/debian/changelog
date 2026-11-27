@@ -1,3 +1,15 @@
+containers-common (1.0.0+common0.70.0~noble1) noble; urgency=medium
+
+  * Sync configuration from container-libs common/v0.70.0 for Podman 6.2.1
+    (storage v1.65.1, image v5.42.1)
+  * seccomp.json: fix CVE-2026-123876. The socket() deny rules for
+    AF_VSOCK and AF_NETLINK/NETLINK_AUDIT compared the full 64-bit
+    argument and could be bypassed by setting the upper 32 bits; they now
+    use a masked compare. Also allow riscv_hwprobe
+  * containers.conf: comment rewording only; other files unchanged
+
+ -- Podman PPA Maintainer <maintainer@ppa>  Thu, 26 Nov 2026 08:47:50 -0500
+
 containers-common (1.0.0+common0.69.2~noble1) noble; urgency=medium
 
   * Sync common component configuration from container-libs common/v0.69.2

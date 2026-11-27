@@ -1,3 +1,17 @@
+passt (0.0~git20261002.cba3570-1ppa1~noble1) noble; urgency=medium
+
+  * New upstream snapshot 2026_10_02.cba3570
+  * AppArmor: let pasta open Podman netns paths under /tmp again (the
+    user-tmp abstraction in 2026_09_25 broke this); let passt write
+    uid_map, gid_map and setgroups and attach disconnected paths for the
+    new user namespace detaching procedure
+  * Failing to set uid/gid maps is now a warning instead of fatal when
+    /proc was not remounted in a detached PID namespace
+  * TCP: don't fast re-transmit if only our FIN is outstanding
+  * Refresh apparmor-local-includes.patch for the new profiles
+
+ -- Podman PPA Maintainer <maintainer@ppa>  Thu, 26 Nov 2026 08:47:50 -0500
+
 passt (0.0~git20260925.df90211-1ppa2~noble1) noble; urgency=medium
 
   * Ship upstream AppArmor profiles for passt and pasta (usr.bin.passt,
